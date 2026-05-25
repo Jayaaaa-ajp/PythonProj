@@ -1,0 +1,19 @@
+ID,Room #,Type,Display Name,Floor,Status,Bed Type,Price/Night
+1,101,Single Room,Standard Single,1,AVAILABLE,Single bed,1500.00
+2,102,Single Room,Standard Single,1,AVAILABLE,Single bed,1500.00
+3,103,Single Room,Standard Single,1,AVAILABLE,Single bed,1500.00
+10,201,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+11,202,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+12,203,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+15,206,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+4,104,Queen Room,Standard Queen,1,AVAILABLE,Queen-size bed,3400.00
+5,105,Queen Room,Standard Queen,1,AVAILABLE,Queen-size bed,3400.00
+6,106,Queen Room,Standard Queen,1,AVAILABLE,Queen-size bed,3400.00
+13,204,Queen Room,Standard Queen,2,OCCUPIED,Queen-size bed,3400.00
+14,205,Queen Room,Standard Queen,2,OCCUPIED,Queen-size bed,3400.00
+7,107,King Suite,Luxury King Suite,1,AVAILABLE,King bed,5500.00
+8,108,King Suite,Luxury King Suite,1,AVAILABLE,King bed,5500.00
+9,109,King Suite,Luxury King Suite,1,AVAILABLE,King bed,5500.00
+16,207,King Suite,Luxury King Suite,2,AVAILABLE,King bed,5500.00
+17,208,King Suite,Luxury King Suite,2,AVAILABLE,King bed,5500.00
+18,209,King Suite,Luxury King Suite,2,AVAILABLE,King bed,5500.00

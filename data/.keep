@@ -1,0 +1,2 @@
+# This file ensures the data directory is tracked in version control.
+# Local JSON or SQLite databases can be stored here.
