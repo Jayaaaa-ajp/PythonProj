@@ -1,8 +1,10 @@
 from data.database_manager import DatabaseManager
 
 class BookingService:
-    def __init__(self, id=None, reservation_id=None, service_id=None, quantity=None, total_price=None, service_date=None):
-        self.id = id
+    def __init__(self, id_=None, reservation_id=None, service_id=None, quantity=None, total_price=None, service_date=None, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.reservation_id = reservation_id
         self.service_id = service_id
         self.quantity = quantity

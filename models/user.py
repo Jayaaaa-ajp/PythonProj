@@ -1,8 +1,11 @@
 from data.database_manager import DatabaseManager
+from mysql.connector import Error as MySQLError
 
 class User:
-    def __init__(self, id=None, email=None, name=None, password=None, is_admin=0, contact=None, address=None, created_at=None):
-        self.id = id
+    def __init__(self, id_=None, email=None, name=None, password=None, is_admin=0, contact=None, address=None, created_at=None, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.email = email
         self.name = name
         self.password = password
@@ -27,8 +30,8 @@ class User:
         db.close()
         return [cls(**row) for row in rows]
 
-    @classmethod
-    def register(cls, email, name, password, contact, address, is_admin=0):
+    @staticmethod
+    def register(email, name, password, contact, address, is_admin=0):
         db = DatabaseManager()
         try:
             db.execute_query('''
@@ -37,7 +40,7 @@ class User:
             ''', (email, name, password, is_admin, contact, address))
             db.close()
             return True
-        except Exception:
+        except MySQLError:
             db.close()
             return False
 

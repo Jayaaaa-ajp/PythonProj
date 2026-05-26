@@ -1,5 +1,6 @@
 from PyQt6.QtWidgets import QTableWidgetItem, QPushButton
 from PyQt6.QtCore import Qt
+from mysql.connector import Error as MySQLError
 from views.room_mgmt_view import RoomMgmtView
 from data.database_manager import DatabaseManager
 
@@ -130,7 +131,7 @@ class RoomMgmtController:
                             r['floor'], r['status'].upper(), r['bed_type'], r['base_price']
                         ])
                 self.view.display_message("Report exported successfully!")
-            except Exception as e:
+            except (OSError, PermissionError) as e:
                 self.view.display_message(f"Error exporting report: {e}")
 
     def add_room(self):
@@ -168,6 +169,6 @@ class RoomMgmtController:
                     )
                     self.view.display_message("Room added successfully!")
                 self.load_data()
-            except Exception as e:
+            except MySQLError as e:
                 self.view.display_message(f"Database error: {e}")
         db.close()

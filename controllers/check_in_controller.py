@@ -1,5 +1,6 @@
 from PyQt6.QtWidgets import QTableWidgetItem, QPushButton
 from PyQt6.QtCore import Qt
+from mysql.connector import Error as MySQLError
 from views.check_in_view import CheckInView
 from data.database_manager import DatabaseManager
 
@@ -42,9 +43,10 @@ class CheckInController:
             if total_amt <= 0:
                 try:
                     nights = (res['check_out_date'] - res['check_in_date']).days
-                    if nights <= 0: nights = 1
+                    if nights <= 0:
+                        nights = 1
                     res['total_amount'] = float(res['base_price']) * nights
-                except:
+                except (TypeError, ValueError, AttributeError):
                     pass
             active_reservations.append(res)
 
@@ -75,11 +77,11 @@ class CheckInController:
                 # Payment Status coloring
                 if col_idx == 7: # Payment Status
                     if text == "PAID":
-                        item.setText("✅ PAID")
-                        item.setForeground(Qt.GlobalColor.darkGreen)
+                            item.setText("PAID")
+                            item.setForeground(Qt.GlobalColor.darkGreen)
                     else:
-                        item.setText("❌ PENDING")
-                        item.setForeground(Qt.GlobalColor.red)
+                            item.setText("PENDING")
+                            item.setForeground(Qt.GlobalColor.red)
                         
                 self.view.main_table.setItem(row_idx, col_idx, item)
 
@@ -132,7 +134,7 @@ class CheckInController:
                 
             self.view.display_message(f"Reservation {res_id} successfully checked in!")
             self.load_data() # Refresh tables
-        except Exception as e:
+        except MySQLError as e:
             self.view.display_message(f"Error checking in: {e}")
         finally:
             db.close()

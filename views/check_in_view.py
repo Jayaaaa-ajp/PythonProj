@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QTableWidgetItem, QHeaderView, QPushButton, QLineEdit, QMessageBox, QAbstractItemView
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QHeaderView, QPushButton, QLineEdit, QMessageBox, QAbstractItemView
 from PyQt6.QtCore import Qt
 
 class CheckInView(QWidget):
@@ -70,11 +70,11 @@ class CheckInView(QWidget):
         self.search_input.setPlaceholderText("Search by guest name or reservation ID...")
         self.search_input.setStyleSheet("border: none; color: black;")
         
-        self.search_btn = QPushButton("🔍 SEARCH")
+        self.search_btn = QPushButton("SEARCH")
         self.search_btn.setStyleSheet("background-color: #5B9BD5; color: white; font-weight: bold; padding: 5px 10px; border-radius: 3px;")
         self.search_btn.clicked.connect(self.controller.search)
         
-        self.refresh_btn = QPushButton("🔄 REFRESH")
+        self.refresh_btn = QPushButton("REFRESH")
         self.refresh_btn.setStyleSheet("background-color: #1A1A5A; color: white; font-weight: bold; padding: 5px 10px; border-radius: 3px;")
         self.refresh_btn.clicked.connect(self.controller.load_data)
 

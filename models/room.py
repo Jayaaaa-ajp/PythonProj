@@ -1,8 +1,10 @@
 from data.database_manager import DatabaseManager
 
 class Room:
-    def __init__(self, id=None, room_number=None, room_type_id=None, floor=None, status=None, features=None, is_available=1):
-        self.id = id
+    def __init__(self, id_=None, room_number=None, room_type_id=None, floor=None, status=None, features=None, is_available=1, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.room_number = room_number
         self.room_type_id = room_type_id
         self.floor = floor

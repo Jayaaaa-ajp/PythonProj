@@ -1,4 +1,5 @@
 from PyQt6.QtCore import QDate
+from mysql.connector import Error as MySQLError
 from views.reserve_view import ReserveView
 from models.room_type import RoomType
 from models.room import Room
@@ -144,7 +145,7 @@ class ReserveController:
             self.view.checkout_date.setDate(QDate.currentDate().addDays(1))
             self.update_available_rooms()
             
-        except Exception as e:
+        except MySQLError as e:
             self.view.display_message(f"Error creating reservation: {e}")
         finally:
             db.close()

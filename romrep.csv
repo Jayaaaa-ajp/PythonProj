@@ -1,0 +1,29 @@
+ID,Room #,Type,Display Name,Floor,Status,Bed Type,Price/Night
+1,101,Single Room,Standard Single,1,AVAILABLE,Single bed,1500.00
+2,102,Single Room,Standard Single,1,AVAILABLE,Single bed,1500.00
+3,103,Single Room,Standard Single,1,AVAILABLE,Single bed,1500.00
+4,104,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+5,105,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+6,106,Single Room,Standard Single,2,AVAILABLE,Single bed,1500.00
+7,107,Single Room,Standard Single,3,AVAILABLE,Single bed,1500.00
+8,108,Single Room,Standard Single,3,AVAILABLE,Single bed,1500.00
+9,109,Single Room,Standard Single,3,AVAILABLE,Single bed,1500.00
+10,110,Queen Room,Standard Queen,1,AVAILABLE,Queen-size bed,3400.00
+11,111,Queen Room,Standard Queen,1,AVAILABLE,Queen-size bed,3400.00
+12,112,Queen Room,Standard Queen,1,AVAILABLE,Queen-size bed,3400.00
+13,113,Queen Room,Standard Queen,2,AVAILABLE,Queen-size bed,3400.00
+14,114,Queen Room,Standard Queen,2,AVAILABLE,Queen-size bed,3400.00
+15,115,Queen Room,Standard Queen,2,AVAILABLE,Queen-size bed,3400.00
+16,116,Queen Room,Standard Queen,3,AVAILABLE,Queen-size bed,3400.00
+17,117,Queen Room,Standard Queen,3,AVAILABLE,Queen-size bed,3400.00
+18,118,Queen Room,Standard Queen,3,AVAILABLE,Queen-size bed,3400.00
+19,119,King Suite,Luxury King Suite,1,AVAILABLE,King bed,5500.00
+20,120,King Suite,Luxury King Suite,1,AVAILABLE,King bed,5500.00
+21,121,King Suite,Luxury King Suite,1,AVAILABLE,King bed,5500.00
+22,122,King Suite,Luxury King Suite,2,AVAILABLE,King bed,5500.00
+23,123,King Suite,Luxury King Suite,2,AVAILABLE,King bed,5500.00
+24,124,King Suite,Luxury King Suite,2,AVAILABLE,King bed,5500.00
+25,125,King Suite,Luxury King Suite,3,AVAILABLE,King bed,5500.00
+26,126,King Suite,Luxury King Suite,3,AVAILABLE,King bed,5500.00
+27,127,King Suite,Luxury King Suite,3,AVAILABLE,King bed,5500.00
+28,128,King Suite,Luxury King Suite,3,AVAILABLE,King bed,5500.00

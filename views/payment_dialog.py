@@ -1,7 +1,6 @@
 from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QGridLayout, QFrame, QLabel, QLineEdit, QPushButton, QMessageBox, QScrollArea, QWidget
 from PyQt6.QtCore import Qt
 from datetime import datetime
-import uuid
 
 class PaymentDialog(QDialog):
     def __init__(self, res_data, parent_controller):
@@ -72,7 +71,7 @@ class PaymentDialog(QDialog):
             ci = datetime.strptime(str(self.res_data['check_in_date']), "%Y-%m-%d")
             co = datetime.strptime(str(self.res_data['check_out_date']), "%Y-%m-%d")
             nights = (co - ci).days
-        except:
+        except (ValueError, TypeError):
             nights = 1
 
         add_row(0, "Reservation ID:", self.res_data['id'])
@@ -190,11 +189,11 @@ class PaymentDialog(QDialog):
 
         # Footer Buttons
         footer_layout = QHBoxLayout()
-        cancel_btn = QPushButton("❌ CANCEL")
+        cancel_btn = QPushButton("CANCEL")
         cancel_btn.setStyleSheet("background-color: #F44336; color: white; font-weight: bold; border-radius: 5px; padding: 10px;")
         cancel_btn.clicked.connect(self.reject)
         
-        process_btn = QPushButton("✅ PROCESS PAYMENT")
+        process_btn = QPushButton("PROCESS PAYMENT")
         process_btn.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; border-radius: 5px; padding: 10px;")
         process_btn.clicked.connect(self.process_payment)
         
@@ -287,7 +286,7 @@ class PaymentDialog(QDialog):
                 success_msg = QMessageBox(self)
                 success_msg.setWindowTitle("PAYMENT SUCCESSFUL")
                 success_msg.setIcon(QMessageBox.Icon.Information)
-                success_msg.setText("<span style='color: #00FF00; font-size: 14px; font-weight: bold;'>✅ Payment processed successfully!</span>")
+                success_msg.setText("<span style='color: #00FF00; font-size: 14px; font-weight: bold;'>Payment processed successfully!</span>")
                 s_details = f"""
                 <table style='width: 100%; margin-top: 10px; font-size: 12px;'>
                     <tr><td style='text-align: right; padding-right: 10px;'><b>Receipt #:</b></td><td>{self.receipt_number}</td></tr>

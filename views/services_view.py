@@ -41,8 +41,8 @@ class ServicesView(QWidget):
 
         facilities = [
             ("Swimming Pool", "Enjoy our heated outdoor pool with lounge chairs", "Open: 8:00 AM - 10:00 PM", "#2E7D32"),
-            ("🏋 Fitness Center", "24/7 access to modern gym equipment", "Complete with showers and lockers", "#2E7D32"),
-            ("🍽 Restaurant", "International cuisine buffet breakfast", "Serving: 6:00 AM - 11:00 PM", "#2E7D32"),
+            ("Fitness Center", "24/7 access to modern gym equipment", "Complete with showers and lockers", "#2E7D32"),
+            ("Restaurant", "International cuisine buffet breakfast", "Serving: 6:00 AM - 11:00 PM", "#2E7D32"),
             ("Rooftop Bar", "Cocktails with panoramic city views", "Happy Hour: 5:00 PM - 7:00 PM", "#1E88E5"),
             ("Business Center", "Computers, printers, and meeting rooms", "", "")
         ]
@@ -71,7 +71,7 @@ class ServicesView(QWidget):
 
 
         # ---------------- SECTION 2: ROOM SERVICES ----------------
-        rs_header = QLabel("🛎 ROOM SERVICES")
+        rs_header = QLabel("ROOM SERVICES")
         rs_header.setStyleSheet("color: white; font-size: 14px; font-weight: bold; background-color: transparent; padding: 5px; margin-top: 10px;")
         scroll_layout.addWidget(rs_header)
 
@@ -97,7 +97,7 @@ class ServicesView(QWidget):
 
 
         # ---------------- SECTION 3: ADDITIONAL INFORMATION ----------------
-        info_header = QLabel("ℹ ADDITIONAL INFORMATION")
+        info_header = QLabel("ADDITIONAL INFORMATION")
         info_header.setStyleSheet("color: white; font-size: 14px; font-weight: bold; background-color: transparent; padding: 5px; margin-top: 10px;")
         scroll_layout.addWidget(info_header)
 
@@ -108,10 +108,10 @@ class ServicesView(QWidget):
         info_layout.setSpacing(10)
 
         info_items = [
-            ("", "Check-in Time:"), ("⏰", "Check-out Time:"),
-            ("⏳", "Late Check-out:"), ("🐾", "Pet Policy:"),
-            ("🚭", "Smoking Policy:"), ("📶", "Wi-Fi:"),
-            ("♿", "Accessibility:")
+            ("", "Check-in Time:"), ("", "Check-out Time:"),
+            ("", "Late Check-out:"), ("", "Pet Policy:"),
+            ("", "Smoking Policy:"), ("", "Wi-Fi:"),
+            ("", "Accessibility:")
         ]
 
         for icon, label in info_items:

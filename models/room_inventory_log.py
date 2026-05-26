@@ -1,8 +1,10 @@
 from data.database_manager import DatabaseManager
 
 class RoomInventoryLog:
-    def __init__(self, id=None, room_id=None, item_id=None, quantity_used=None, log_date=None):
-        self.id = id
+    def __init__(self, id_=None, room_id=None, item_id=None, quantity_used=None, log_date=None, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.room_id = room_id
         self.item_id = item_id
         self.quantity_used = quantity_used

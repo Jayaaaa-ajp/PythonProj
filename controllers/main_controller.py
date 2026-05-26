@@ -1,10 +1,9 @@
 import os
 
-from PyQt6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QPushButton, QStackedWidget, QSpacerItem, QSizePolicy
+from PyQt6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QPushButton, QStackedWidget
 from PyQt6.QtGui import QPainter, QBrush, QColor, QPen, QPixmap
 from PyQt6.QtCore import Qt, QRectF
 from controllers.auth_controller import AuthController
-from controllers.admin_controller import AdminController
 from controllers.guest_controller import GuestController
 
 class LogoWidget(QWidget):
@@ -12,7 +11,7 @@ class LogoWidget(QWidget):
         super().__init__(parent)
         self.setFixedSize(160, 100)
 
-    def paintEvent(self, event):
+    def paintEvent(self, _event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
@@ -53,17 +52,15 @@ class MainController(QMainWindow):
 
         self.current_user = None
         self.is_admin = False
+        self.page_controllers = {}
 
         self.setup_sidebar()
         self.setup_right_panel()
 
-        # Initialize Controllers
         self.auth_controller = AuthController(self)
-        
-        # Add Views to Stacked Widget
         self.content_stack.addWidget(self.auth_controller.view)
-        
-        # Show Auth View by default
+        self.page_controllers['auth'] = self.auth_controller
+
         self.show_auth_view()
 
     def setup_sidebar(self):
@@ -89,12 +86,6 @@ class MainController(QMainWindow):
         else:
             logo_widget = LogoWidget(self.sidebar)
             sidebar_layout.addWidget(logo_widget, 0, Qt.AlignmentFlag.AlignHCenter)
-
-        # Header
-        nav_header = QLabel("NAVIGATION")
-        nav_header.setObjectName("sidebar_header")
-        nav_header.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        sidebar_layout.addWidget(nav_header)
 
         # Button container so sidebar can refresh based on role
         self.sidebar_button_container = QWidget()
@@ -206,15 +197,22 @@ class MainController(QMainWindow):
             if widget:
                 widget.setParent(None)
 
-        # Default buttons for regular users (no PAYMENT access)
-        buttons = ["HOME", "SERVICES", "RESERVE"]
+        # Default buttons for users before login and after login
         if self.is_admin:
             buttons = ["HOME", "SERVICES", "RESERVE", "CHECK IN", "CHECK OUT", "ROOM INFO", "PAYMENT", "ADMIN PANEL"]
+        elif self.current_user:
+            buttons = ["HOME", "SERVICES", "RESERVE"]
+        else:
+            buttons = ["HOME", "SERVICES"]
 
         for btn_text in buttons:
             btn = QPushButton(f"  {btn_text}")
             btn.setObjectName("sidebar_btn")
             btn.setProperty("class", "sidebar_btn")
+            btn.setCheckable(True)
+
+            # ensure clicked state becomes the active selection
+            btn.clicked.connect(lambda checked, b=btn: self.sidebar_button_clicked(b))
 
             if btn_text == "HOME":
                 btn.clicked.connect(self.on_home_clicked)
@@ -235,10 +233,39 @@ class MainController(QMainWindow):
 
             self.sidebar_button_layout.addWidget(btn)
 
+        # If no active button yet, default to the first button
+        if not hasattr(self, 'active_sidebar_button') or self.active_sidebar_button is None:
+            first_btn_item = self.sidebar_button_layout.itemAt(0)
+            if first_btn_item and first_btn_item.widget():
+                first_btn = first_btn_item.widget()
+                first_btn.setChecked(False)
+
+    def sidebar_button_clicked(self, btn):
+        # Uncheck other buttons
+        for i in range(self.sidebar_button_layout.count()):
+            w = self.sidebar_button_layout.itemAt(i).widget()
+            if w and w is not btn:
+                w.setChecked(False)
+
+        # Set the clicked button as active
+        btn.setChecked(True)
+        self.active_sidebar_button = btn
+
+        # Optionally update topbar or state based on selection
+        # (actual page navigation handled by the individual connected handlers)
+
     def set_current_user(self, user):
         self.current_user = user
         self.is_admin = bool(user.is_admin) if user else False
         self.refresh_sidebar_buttons()
+
+    def _show_page(self, key, creator):
+        if key not in self.page_controllers:
+            controller = creator()
+            self.page_controllers[key] = controller
+            self.content_stack.addWidget(controller.view)
+        self.content_stack.setCurrentWidget(self.page_controllers[key].view)
+        return self.page_controllers[key]
 
     def show_auth_view(self):
         self.content_stack.setCurrentWidget(self.auth_controller.view)
@@ -249,7 +276,7 @@ class MainController(QMainWindow):
         self.auth_controller.view.toggle_mode(force_login=False)
 
     def on_home_clicked(self):
-        # Fallback if no user is set, though they shouldn't click it before login ideally
+        # Fallback if no user is set, though they shouldn't click it before log in ideally
         if hasattr(self, 'current_user'):
             self.show_guest_dashboard(self.current_user)
         else:
@@ -261,67 +288,46 @@ class MainController(QMainWindow):
             return
 
         self.current_user = user
-        from controllers.admin_panel_controller import AdminPanelController
-        self.admin_panel_controller = AdminPanelController(self)
-        self.content_stack.addWidget(self.admin_panel_controller.view)
+        self.admin_panel_controller = self._show_page('admin_panel', lambda: __import__('controllers.admin_panel_controller', fromlist=['AdminPanelController']).AdminPanelController(self))
         self.content_stack.setCurrentWidget(self.admin_panel_controller.view)
 
     def show_guest_dashboard(self, user):
-        if user: self.current_user = user
-        self.guest_controller = GuestController(self, user)
-        self.content_stack.addWidget(self.guest_controller.view)
+        if user:
+            self.current_user = user
+        self.guest_controller = self._show_page('guest_dashboard', lambda: GuestController(self, user))
+        if hasattr(self.guest_controller, 'set_user'):
+            self.guest_controller.set_user(user)
         self.content_stack.setCurrentWidget(self.guest_controller.view)
 
     def show_services_page(self):
-        from controllers.services_controller import ServicesController
-        self.services_controller = ServicesController(self)
-        self.content_stack.addWidget(self.services_controller.view)
-        self.content_stack.setCurrentWidget(self.services_controller.view)
+        self.services_controller = self._show_page('services', lambda: __import__('controllers.services_controller', fromlist=['ServicesController']).ServicesController(self))
 
     def show_reserve_page(self):
-        from controllers.reserve_controller import ReserveController
-        self.reserve_controller = ReserveController(self)
-        self.content_stack.addWidget(self.reserve_controller.view)
-        self.content_stack.setCurrentWidget(self.reserve_controller.view)
+        self.reserve_controller = self._show_page('reserve', lambda: __import__('controllers.reserve_controller', fromlist=['ReserveController']).ReserveController(self))
 
     def show_check_in_page(self):
-        from controllers.check_in_controller import CheckInController
-        self.check_in_controller = CheckInController(self)
-        self.content_stack.addWidget(self.check_in_controller.view)
-        self.content_stack.setCurrentWidget(self.check_in_controller.view)
+        self.check_in_controller = self._show_page('check_in', lambda: __import__('controllers.check_in_controller', fromlist=['CheckInController']).CheckInController(self))
 
     def show_check_out_page(self):
-        from controllers.check_out_controller import CheckOutController
-        self.check_out_controller = CheckOutController(self)
-        self.content_stack.addWidget(self.check_out_controller.view)
-        self.content_stack.setCurrentWidget(self.check_out_controller.view)
+        self.check_out_controller = self._show_page('check_out', lambda: __import__('controllers.check_out_controller', fromlist=['CheckOutController']).CheckOutController(self))
 
     def show_room_mgmt_page(self):
         # Room management is admin-only
         if not self.is_admin:
             return
 
-        from controllers.room_mgmt_controller import RoomMgmtController
-        self.room_mgmt_controller = RoomMgmtController(self)
-        self.content_stack.addWidget(self.room_mgmt_controller.view)
-        self.content_stack.setCurrentWidget(self.room_mgmt_controller.view)
+        self.room_mgmt_controller = self._show_page('room_mgmt', lambda: __import__('controllers.room_mgmt_controller', fromlist=['RoomMgmtController']).RoomMgmtController(self))
 
     def show_payment_page(self):
         # Payment access is admin-only
         if not self.is_admin:
             return
 
-        from controllers.payment_controller import PaymentController
-        self.payment_controller = PaymentController(self)
-        self.content_stack.addWidget(self.payment_controller.view)
-        self.content_stack.setCurrentWidget(self.payment_controller.view)
+        self.payment_controller = self._show_page('payment', lambda: __import__('controllers.payment_controller', fromlist=['PaymentController']).PaymentController(self))
 
     def show_admin_panel_page(self):
         # Admin panel should not be accessible to regular users
         if not self.is_admin:
             return
 
-        from controllers.admin_panel_controller import AdminPanelController
-        self.admin_panel_controller = AdminPanelController(self)
-        self.content_stack.addWidget(self.admin_panel_controller.view)
-        self.content_stack.setCurrentWidget(self.admin_panel_controller.view)
+        self.admin_panel_controller = self._show_page('admin_panel', lambda: __import__('controllers.admin_panel_controller', fromlist=['AdminPanelController']).AdminPanelController(self))

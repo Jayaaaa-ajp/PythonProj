@@ -2,9 +2,12 @@ from data.database_manager import DatabaseManager
 import random
 import string
 
+#MODELs
 class Reservation:
-    def __init__(self, id=None, user_id=None, guest_name=None, room_id=None, room_type_id=None, bed_type=None, num_guests=None, contact=None, nationality=None, breakfast_option=None, check_in=None, check_out=None, total_price=None, status=None, paid=0, amount_paid=None, change_amount=None, payment_method=None, payment_date=None, receipt_number=None, special_requests=None, created_at=None):
-        self.id = id
+    def __init__(self, id_=None, user_id=None, guest_name=None, room_id=None, room_type_id=None, bed_type=None, num_guests=None, contact=None, nationality=None, breakfast_option=None, check_in=None, check_out=None, total_price=None, status=None, paid=0, amount_paid=None, change_amount=None, payment_method=None, payment_date=None, receipt_number=None, special_requests=None, created_at=None, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.user_id = user_id
         self.guest_name = guest_name
         self.room_id = room_id
@@ -27,8 +30,8 @@ class Reservation:
         self.special_requests = special_requests
         self.created_at = created_at
 
-    @classmethod
-    def generate_id(cls):
+    @staticmethod
+    def generate_id():
         return ''.join(random.choices(string.ascii_uppercase + string.digits, k=8))
 
     @classmethod

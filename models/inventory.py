@@ -1,8 +1,10 @@
 from data.database_manager import DatabaseManager
 
 class Inventory:
-    def __init__(self, id=None, item_name=None, category=None, quantity=None, reorder_level=None, unit_price=None, location=None, last_updated=None):
-        self.id = id
+    def __init__(self, id_=None, item_name=None, category=None, quantity=None, reorder_level=None, unit_price=None, location=None, last_updated=None, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.item_name = item_name
         self.category = category
         self.quantity = quantity

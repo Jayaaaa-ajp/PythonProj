@@ -11,7 +11,8 @@ class DatabaseManager:
         self._connect_to_db()
         self._initialize_tables()
 
-    def _ensure_database_exists(self):
+    @staticmethod
+    def _ensure_database_exists():
         try:
             temp_conn = mysql.connector.connect(host='localhost', user='root', password='')
             temp_cursor = temp_conn.cursor()
@@ -118,7 +119,6 @@ class DatabaseManager:
                     FOREIGN KEY (room_id) REFERENCES rooms(id)
                 )
             ''')
-            self.cursor.fetchall()
             
             self.cursor.execute('''
                 CREATE TABLE IF NOT EXISTS payments (

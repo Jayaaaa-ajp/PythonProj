@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import QTableWidgetItem, QFileDialog, QMessageBox
 from PyQt6.QtPrintSupport import QPrinter, QPrintDialog
 from PyQt6.QtCore import Qt
+from mysql.connector import Error as MySQLError
 from views.admin_panel_view import AdminPanelView
 from data.database_manager import DatabaseManager
 
@@ -26,7 +27,7 @@ class AdminPanelController:
         if query:
             sql += " WHERE name LIKE %s OR email LIKE %s"
             params = (f"%{query}%", f"%{query}%")
-            
+
         users = db.fetch_all(sql, params)
         db.close()
 
@@ -52,10 +53,10 @@ class AdminPanelController:
                 # Admin styling
                 if col_idx == 4:
                     if is_admin:
-                        item.setText("✅ YES")
+                        item.setText("YES")
                         item.setForeground(Qt.GlobalColor.green)
                     else:
-                        item.setText("❌ NO")
+                        item.setText("NO")
                         item.setForeground(Qt.GlobalColor.red)
                         
                 self.view.table.setItem(row_idx, col_idx, item)
@@ -94,10 +95,10 @@ class AdminPanelController:
                         if ts and ts['ts']:
                             updated = ts['ts'].strftime("%Y-%m-%d %H:%M:%S") if hasattr(ts['ts'], 'strftime') else str(ts['ts'])
                             break
-                    except Exception:
+                    except (TypeError, ValueError, AttributeError, MySQLError):
                         continue
                 
-                status = "✅ Active" if count > 0 else "⚠️ Empty"
+                status = "Active" if count > 0 else "Empty"
                 
                 db_stats.append({
                     "name": tbl,
@@ -106,7 +107,7 @@ class AdminPanelController:
                     "updated": updated,
                     "status": status
                 })
-            except Exception:
+            except MySQLError:
                 pass
                 
         db.close()
@@ -225,9 +226,9 @@ class AdminPanelController:
             report_text += f"- Total Rooms: {total_rooms}\n"
             report_text += f"- Occupancy Rate: {occupancy_rate}\n"
         elif r_type == "Inventory Report":
-            inventory = db = DatabaseManager()
-            inv = inventory.fetch_one("SELECT COUNT(*) AS total_items, SUM(quantity) AS total_qty FROM inventory")
-            inventory.close()
+            inventory_db = DatabaseManager()
+            inv = inventory_db.fetch_one("SELECT COUNT(*) AS total_items, SUM(quantity) AS total_qty FROM inventory")
+            inventory_db.close()
             total_items = inv['total_items'] or 0
             total_qty = inv['total_qty'] or 0
             report_text += "Inventory Summary:\n"
@@ -255,7 +256,7 @@ class AdminPanelController:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(report_text)
             QMessageBox.information(self.view, "Save Report", f"Report saved to {path}")
-        except Exception as e:
+        except OSError as e:
             QMessageBox.critical(self.view, "Save Report", f"Unable to save report: {e}")
 
     def print_report(self):

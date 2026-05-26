@@ -82,7 +82,7 @@ class ReserveView(QWidget):
         form_layout.setSpacing(20)
 
         # Row 0
-        form_layout.addWidget(QLabel("👤 Guest Name:"), 0, 0)
+        form_layout.addWidget(QLabel("Guest Name:"), 0, 0)
         self.guest_name_input = QLineEdit()
         self.guest_name_input.setPlaceholderText("Enter guest full name")
         form_layout.addWidget(self.guest_name_input, 0, 1)
@@ -93,7 +93,7 @@ class ReserveView(QWidget):
         form_layout.addWidget(self.contact_input, 0, 3)
 
         # Row 1
-        form_layout.addWidget(QLabel("🛏Room Type:"), 1, 0)
+        form_layout.addWidget(QLabel("Room Type:"), 1, 0)
         self.room_type_cb = QComboBox()
         self.room_type_cb.currentIndexChanged.connect(self.controller.update_available_rooms)
         form_layout.addWidget(self.room_type_cb, 1, 1)
@@ -200,11 +200,11 @@ class ReserveView(QWidget):
         if count > 0:
             self.avail_banner.setStyleSheet("background-color: white; border: 1px solid #4CAF50; border-radius: 3px; padding: 5px;")
             self.avail_label.setStyleSheet("color: #4CAF50; font-size: 11px;")
-            self.avail_label.setText(f"✅ {count} room(s) available")
+            self.avail_label.setText(f"{count} room(s) available")
         else:
             self.avail_banner.setStyleSheet("background-color: white; border: 1px solid red; border-radius: 3px; padding: 5px;")
             self.avail_label.setStyleSheet("color: red; font-size: 11px;")
-            self.avail_label.setText(f"❌ 0 room(s) available")
+            self.avail_label.setText("0 room(s) available")
 
     def display_message(self, message):
         QMessageBox.information(self, "Info", message)

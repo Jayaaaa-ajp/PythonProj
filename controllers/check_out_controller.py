@@ -1,5 +1,6 @@
 from PyQt6.QtWidgets import QTableWidgetItem, QPushButton
 from PyQt6.QtCore import Qt
+from mysql.connector import Error as MySQLError
 from views.check_out_view import CheckOutView
 from data.database_manager import DatabaseManager
 from datetime import datetime
@@ -38,9 +39,10 @@ class CheckOutController:
             if total_amt <= 0:
                 try:
                     nights = (res['check_out_date'] - res['check_in_date']).days
-                    if nights <= 0: nights = 1
+                    if nights <= 0:
+                        nights = 1
                     res['total_amount'] = float(res['base_price']) * nights
-                except:
+                except (TypeError, ValueError, AttributeError):
                     pass
                     
         # Sort so that 'CHECKED OUT' guests are pushed to the bottom of the list
@@ -64,7 +66,7 @@ class CheckOutController:
                 ci = datetime.strptime(str(res['check_in_date']), "%Y-%m-%d")
                 co = datetime.strptime(str(res['check_out_date']), "%Y-%m-%d")
                 nights = (co - ci).days
-            except:
+            except (ValueError, TypeError):
                 nights = 1
                 
             cols = [
@@ -99,13 +101,10 @@ class CheckOutController:
                 # Paid status styling
                 if col_idx == 7: # Paid
                     if text == "PAID":
-                        item.setText("✅ YES")
-                        # For dark rows we want light green, for white rows dark green.
-                        # Setting the background or text color explicitly might override alternate color styling.
-                        # It's usually safe to set foreground color to pure green/red.
+                        item.setText("YES")
                         item.setForeground(Qt.GlobalColor.green)
                     else:
-                        item.setText("❌ NO")
+                        item.setText("NO")
                         item.setForeground(Qt.GlobalColor.red)
                         
                 self.view.action_table.setItem(row_idx, col_idx, item)
@@ -140,7 +139,7 @@ class CheckOutController:
                 
             self.view.display_message(f"Reservation {res_id} has been successfully checked out!")
             self.load_data() # Refresh tables
-        except Exception as e:
+        except MySQLError as e:
             self.view.display_message(f"Error processing check out: {e}")
         finally:
             db.close()

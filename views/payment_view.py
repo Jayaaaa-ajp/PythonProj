@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QTableWidgetItem, QHeaderView, QPushButton, QLineEdit, QMessageBox, QAbstractItemView
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QHeaderView, QPushButton, QLineEdit, QMessageBox, QAbstractItemView
 from PyQt6.QtCore import Qt
 
 class PaymentView(QWidget):
@@ -27,7 +27,7 @@ class PaymentView(QWidget):
         db_header.setStyleSheet("color: white; font-size: 14px; font-weight: bold;")
         main_layout.addWidget(db_header)
 
-        # Top Table (Payments)
+# Top Table (Payments)
         self.top_table = QTableWidget()
         self.top_table.setColumnCount(10)
         self.top_table.setHorizontalHeaderLabels([
@@ -44,7 +44,7 @@ class PaymentView(QWidget):
         """)
         main_layout.addWidget(self.top_table)
 
-        # Load Button & Stats
+# Load Button & Stats
         mid_layout = QHBoxLayout()
         
         self.load_btn = QPushButton("LOAD PAYMENT DATA")
@@ -73,11 +73,11 @@ class PaymentView(QWidget):
         self.search_input.setPlaceholderText("Search by guest name, reservation ID, or room number...")
         self.search_input.setStyleSheet("border: none; color: black;")
         
-        self.search_btn = QPushButton("🔍 SEARCH")
+        self.search_btn = QPushButton("SEARCH")
         self.search_btn.setStyleSheet("background-color: #5B9BD5; color: white; font-weight: bold; padding: 5px 10px; border-radius: 3px;")
         self.search_btn.clicked.connect(self.controller.search)
         
-        self.refresh_btn = QPushButton("🔄 REFRESH")
+        self.refresh_btn = QPushButton("REFRESH")
         self.refresh_btn.setStyleSheet("background-color: #5B9BD5; color: white; font-weight: bold; padding: 5px 10px; border-radius: 3px;")
         self.refresh_btn.clicked.connect(self.controller.load_data)
 
@@ -85,8 +85,7 @@ class PaymentView(QWidget):
         search_layout.addWidget(self.search_btn)
         search_layout.addWidget(self.refresh_btn)
         main_layout.addWidget(search_frame)
-
-        # Bottom Action Table (Reservations)
+# Bottom Action Table (Reservations)
         self.bottom_table = QTableWidget()
         self.bottom_table.setColumnCount(11)
         self.bottom_table.setHorizontalHeaderLabels([

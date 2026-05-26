@@ -141,7 +141,7 @@ class AuthView(QWidget):
     def on_toggle_click(self):
         self.toggle_mode()
         
-    def on_no_account_clicked(self, event):
+    def on_no_account_clicked(self, _checked):
         if self.is_login_mode:
             reply = QMessageBox.question(self, "Create Account", "Do you want to create an account?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             if reply == QMessageBox.StandardButton.Yes:

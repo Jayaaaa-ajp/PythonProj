@@ -1,16 +1,12 @@
 import sys
 import subprocess
 import os
+import importlib.util
 
 missing_packages = []
-try:
-    import mysql.connector
-except ImportError:
+if importlib.util.find_spec("mysql.connector") is None:
     missing_packages.append("mysql-connector-python")
-
-try:
-    import PyQt6
-except ImportError:
+if importlib.util.find_spec("PyQt6") is None:
     missing_packages.append("PyQt6")
 
 if missing_packages:
@@ -21,14 +17,10 @@ if missing_packages:
     os.execl(sys.executable, sys.executable, *sys.argv)
 
 from PyQt6.QtWidgets import QApplication
-from PyQt6.QtGui import QFontDatabase, QFont
 from controllers.main_controller import MainController
-from data.database_manager import DatabaseManager
+
 
 def main():
-    db = DatabaseManager()
-    db.close()
-    
     app = QApplication(sys.argv)
     
     # Global StyleSheet matching the Mockup
@@ -54,6 +46,13 @@ def main():
         }
         QPushButton.sidebar_btn:hover {
             background-color: #3B6BB3;
+        }
+        QPushButton.sidebar_btn:pressed {
+            background-color: #4CAF50; /* Temporary press color */
+        }
+        QPushButton.sidebar_btn:checked {
+            background-color: #4CAF50; /* Active selection color */
+            border-left: 4px solid #FFD54F;
         }
         QLabel#sidebar_header {
             background-color: #1E3A8A;

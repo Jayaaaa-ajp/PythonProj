@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QTableWidgetItem, QHeaderView, QPushButton, QLineEdit, QMessageBox, QAbstractItemView
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QHeaderView, QPushButton, QLineEdit, QMessageBox, QAbstractItemView
 from PyQt6.QtCore import Qt
 
 class RoomMgmtView(QWidget):
@@ -16,7 +16,7 @@ class RoomMgmtView(QWidget):
         header_frame = QFrame()
         header_frame.setStyleSheet("background-color: #1A1A5A; border-radius: 5px; padding: 10px; border: 1px solid #5B9BD5;")
         header_layout = QVBoxLayout(header_frame)
-        header_label = QLabel("🏨 ROOM MANAGEMENT")
+        header_label = QLabel("ROOM MANAGEMENT")
         header_label.setStyleSheet("color: white; font-size: 18px; font-weight: bold;")
         header_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         header_layout.addWidget(header_label)
@@ -61,7 +61,7 @@ class RoomMgmtView(QWidget):
         apply_btn.setStyleSheet("background-color: #5B9BD5; color: white; font-weight: bold; border-radius: 3px; padding: 5px 10px;")
         apply_btn.clicked.connect(self.controller.apply_filters)
         
-        clear_btn = QPushButton("🗑️")
+        clear_btn = QPushButton("CLEAR")
         clear_btn.setStyleSheet("background-color: #E0E0E0; border-radius: 3px; padding: 5px 10px;")
         clear_btn.clicked.connect(self.controller.clear_filters)
         
@@ -98,7 +98,7 @@ class RoomMgmtView(QWidget):
         export_btn.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; border-radius: 4px; padding: 8px 15px;")
         export_btn.clicked.connect(self.controller.export_csv)
         
-        add_btn = QPushButton("➕ Add Room")
+        add_btn = QPushButton("Add Room")
         add_btn.setStyleSheet("background-color: #FFC107; color: black; font-weight: bold; border-radius: 4px; padding: 8px 15px;")
         add_btn.clicked.connect(self.controller.add_room)
         

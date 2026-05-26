@@ -1,7 +1,6 @@
 from views.user_view import UserView
 from models.service import Service
 from models.room import Room
-from models.reservation import Reservation
 from models.room_type import RoomType
 
 class GuestController:
@@ -42,6 +41,9 @@ class GuestController:
 
     def access_profile(self):
         self.view.display_message(f"--- Your Profile ---\n{str(self.current_user)}")
+
+    def set_user(self, user):
+        self.current_user = user
 
     def logout(self):
         self.main_controller.show_auth_view()

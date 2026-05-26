@@ -1,8 +1,10 @@
 from PyQt6.QtWidgets import QTableWidgetItem, QPushButton
 from PyQt6.QtCore import Qt
+from mysql.connector import Error as MySQLError
 from views.payment_view import PaymentView
 from data.database_manager import DatabaseManager
 
+#Payment
 class PaymentController:
     def __init__(self, main_controller):
         self.main_controller = main_controller
@@ -15,9 +17,10 @@ class PaymentController:
         # Load Payments for Top Table
         sql_payments = """
             SELECT p.receipt_number, p.reservation_id, u.name as guest_name, rm.room_number, 
-                   rt.type_name as room_type, r.total_amount as base_amount, p.payment_method, 
-                   p.payment_date, p.status, p.amount as amount_paid,
-                   rt.base_price, r.check_in_date, r.check_out_date
+            rt.type_name as room_type, r.total_amount as base_amount, p.payment_method, 
+            p.payment_date, p.status, p.amount as amount_paid,
+            rt.base_price, r.check_in_date, r.check_out_date
+
             FROM payments p
             JOIN reservations r ON p.reservation_id = r.id
             JOIN users u ON r.user_id = u.id
@@ -28,8 +31,8 @@ class PaymentController:
         # Load Reservations for Bottom Table
         sql_reservations = """
             SELECT r.id, u.name as guest_name, rm.room_number, rt.type_name as room_type,
-                   r.check_in_date, r.check_out_date, r.status, r.total_amount, r.payment_status,
-                   rt.base_price
+            r.check_in_date, r.check_out_date, r.status, r.total_amount, r.payment_status,
+            rt.base_price
             FROM reservations r
             JOIN users u ON r.user_id = u.id
             JOIN rooms rm ON r.room_id = rm.id
@@ -49,6 +52,8 @@ class PaymentController:
         self.populate_bottom_table(reservations)
         self.update_stats(payments)
 
+
+#BODY
     def populate_top_table(self, data):
         self.view.top_table.setRowCount(0)
         for row_idx, p in enumerate(data):
@@ -61,9 +66,10 @@ class PaymentController:
             if base_amt <= 0:
                 try:
                     nights = (p['check_out_date'] - p['check_in_date']).days
-                    if nights <= 0: nights = 1
+                    if nights <= 0:
+                        nights = 1
                     base_amt = float(p['base_price']) * nights
-                except:
+                except (TypeError, ValueError, AttributeError):
                     pass
                     
             # Recalculate amount_paid if it's 0 (since they are in the payments table, they paid the full amount)
@@ -99,9 +105,10 @@ class PaymentController:
             if total_amt <= 0:
                 try:
                     nights = (r['check_out_date'] - r['check_in_date']).days
-                    if nights <= 0: nights = 1
+                    if nights <= 0:
+                        nights = 1
                     total_amt = float(r['base_price']) * nights
-                except:
+                except (TypeError, ValueError, AttributeError):
                     pass
             
             paid_status = r['payment_status'].upper()
@@ -119,41 +126,42 @@ class PaymentController:
                 
                 # Payment Status styling
                 if col_idx == 9:
-                    if text == "PAID":
-                        item.setText("✅ PAID")
-                        item.setForeground(Qt.GlobalColor.green)
-                    else:
-                        item.setText("⏳ PENDING")
-                        item.setForeground(Qt.GlobalColor.red)
+                            if text == "PAID":
+                                item.setText("PAID")
+                                item.setForeground(Qt.GlobalColor.green)
+                            else:
+                                item.setText("PENDING")
+                                item.setForeground(Qt.GlobalColor.red)
                         
                 self.view.bottom_table.setItem(row_idx, col_idx, item)
                 
             # Action button
-            if paid_status == "PAID":
-                action_btn = QPushButton("📄 RECEIPT")
-                action_btn.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; border-radius: 3px; padding: 2px;")
-                action_btn.clicked.connect(lambda checked, r_id=r['id']: self.view.display_message(f"Printing receipt for {r_id}..."))
-            else:
-                action_btn = QPushButton("💰 PAY NOW")
-                action_btn.setStyleSheet("background-color: #FFC107; color: black; font-weight: bold; border-radius: 3px; padding: 2px;")
-                action_btn.clicked.connect(lambda checked, r_id=r['id']: self.handle_payment(r_id))
+                if paid_status == "PAID":
+                    action_btn = QPushButton("RECEIPT")
+                    action_btn.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; border-radius: 3px; padding: 2px;")
+                    action_btn.clicked.connect(lambda checked, r_id=r['id']: self.view.display_message(f"Printing receipt for {r_id}..."))
+                else:
+                    action_btn = QPushButton("PAY NOW")
+                    action_btn.setStyleSheet("background-color: #FFC107; color: black; font-weight: bold; border-radius: 3px; padding: 2px;")
+                    action_btn.clicked.connect(lambda checked, r_id=r['id']: self.handle_payment(r_id))
                 
             self.view.bottom_table.setCellWidget(row_idx, 10, action_btn)
 
     def update_stats(self, data):
         total = len(data)
         revenue = sum(p['amount_paid'] for p in data)
-        self.view.stats_label.setText(f"📊 Today's Payments: {total} | 💰 Total Revenue: P{revenue:,.2f}")
+        self.view.stats_label.setText(f"Today's Payments: {total} | Total Revenue: P{revenue:,.2f}")
 
     def search(self):
         query = self.view.search_input.text()
         self.load_data(query)
 
+#FETCH DB
     def handle_payment(self, res_id):
         db = DatabaseManager()
         sql = """
             SELECT r.id, u.name as guest_name, rm.room_number, rt.type_name as room_type,
-                   r.check_in_date, r.check_out_date, r.total_amount, rt.base_price
+            r.check_in_date, r.check_out_date, r.total_amount, rt.base_price
             FROM reservations r
             JOIN users u ON r.user_id = u.id
             JOIN rooms rm ON r.room_id = rm.id
@@ -168,15 +176,18 @@ class PaymentController:
             if res_data['total_amount'] <= 0:
                 try:
                     nights = (res_data['check_out_date'] - res_data['check_in_date']).days
-                    if nights <= 0: nights = 1
+                    if nights <= 0:
+                        nights = 1
                     res_data['total_amount'] = nights * res_data['base_price']
-                except:
-                    pass
-                    
+                except (TypeError, ValueError, AttributeError):
+                    res_data['total_amount'] = float(res_data.get('base_price') or 0.0)
+
             from views.payment_dialog import PaymentDialog
             dialog = PaymentDialog(res_data, self)
             dialog.exec()
 
+
+#Payment
     def process_payment_to_db(self, res_id, amount, method, receipt):
         from datetime import datetime
         db = DatabaseManager()
@@ -195,7 +206,7 @@ class PaymentController:
             # 3. Reload data
             self.load_data()
             return True
-        except Exception as e:
+        except MySQLError as e:
             print(f"Error processing payment: {e}")
             return False
         finally:

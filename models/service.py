@@ -1,8 +1,10 @@
 from data.database_manager import DatabaseManager
 
 class Service:
-    def __init__(self, id=None, service_name=None, description=None, price=None, category=None):
-        self.id = id
+    def __init__(self, id_=None, service_name=None, description=None, price=None, category=None, **kwargs):
+        if 'id' in kwargs:
+            id_ = kwargs.pop('id')
+        self.id = id_
         self.service_name = service_name
         self.description = description
         self.price = price

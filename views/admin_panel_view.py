@@ -1,5 +1,5 @@
 from datetime import datetime
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QTableWidgetItem, QHeaderView, QPushButton, QLineEdit, QTabWidget, QAbstractItemView
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QTableWidget, QHeaderView, QPushButton, QLineEdit, QTabWidget, QAbstractItemView
 from PyQt6.QtCore import Qt
 
 class AdminPanelView(QWidget):
@@ -17,7 +17,7 @@ class AdminPanelView(QWidget):
         header_frame = QFrame()
         header_frame.setStyleSheet("background-color: #1A1A5A; border-radius: 5px; padding: 10px; border: 1px solid #5B9BD5;")
         header_layout = QVBoxLayout(header_frame)
-        header_label = QLabel("👑 ADMINISTRATION PANEL 👑")
+        header_label = QLabel("ADMINISTRATION PANEL")
         header_label.setStyleSheet("color: #FFC107; font-size: 18px; font-weight: bold;")
         header_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         header_layout.addWidget(header_label)
@@ -55,11 +55,11 @@ class AdminPanelView(QWidget):
         self.search_input.setPlaceholderText("Search by name or email...")
         self.search_input.setStyleSheet("border: none; color: black; font-size: 12px;")
         
-        self.search_btn = QPushButton("🔍 SEARCH")
+        self.search_btn = QPushButton("SEARCH")
         self.search_btn.setStyleSheet("background-color: #5B9BD5; color: white; font-weight: bold; padding: 5px 15px; border-radius: 3px;")
         self.search_btn.clicked.connect(self.controller.search)
         
-        self.clear_btn = QPushButton("🗑️ CLEAR")
+        self.clear_btn = QPushButton("CLEAR")
         self.clear_btn.setStyleSheet("background-color: #5B9BD5; color: white; font-weight: bold; padding: 5px 15px; border-radius: 3px;")
         self.clear_btn.clicked.connect(self.controller.load_users)
 
@@ -91,7 +91,7 @@ class AdminPanelView(QWidget):
         """)
         layout.addWidget(self.table)
         
-        self.tabs.addTab(tab, "👥 USER MANAGEMENT")
+        self.tabs.addTab(tab, "USER MANAGEMENT")
 
     def build_database_tab(self):
         tab = QWidget()
@@ -100,7 +100,7 @@ class AdminPanelView(QWidget):
         layout.setContentsMargins(10, 10, 10, 10)
 
         # Header
-        db_header = QLabel("📊 DATABASE TABLES OVERVIEW")
+        db_header = QLabel("DATABASE TABLES OVERVIEW")
         db_header.setStyleSheet("color: white; font-size: 14px; font-weight: bold;")
         layout.addWidget(db_header)
 
